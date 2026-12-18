@@ -1,7 +1,7 @@
 # Memecoin Tracker — Design
 
 Date: 2026-12-18
-Status: draft, awaiting owner approval
+Status: draft, awaiting owner approval (builder check done; launchpad question answered)
 
 ## 1. Intent and why
 
@@ -55,6 +55,9 @@ score visible, labelled as signals and not a prediction.
   closed).
 - AI-written coin summaries. v1 shows each project's own description; a
   Claude-written "what is this coin" summary is a candidate for later.
+- Tracking coins while they are still on a launchpad bonding curve (for
+  example pump.fun before graduation). The owner chose to start from
+  graduation; launch-time tracking may come later.
 - A mobile app. A desktop browser is the target, though pages shouldn't break
   on a narrow window.
 - Hosting or deploying anywhere.
@@ -133,6 +136,10 @@ by default).
 
 - Separate views: **Trending** (organic), **New** (pools created in the last
   24h) and **Promoted** (paid boosts, always labelled `[Ad]`).
+- **Coins appear once they graduate** from a launchpad such as pump.fun to a
+  normal trading pool. Coins still on a launchpad bonding curve are left out.
+  *(Owner's decision: fewer coins, the ones that survived the first round,
+  with real liquidity so the safety checks and the score work.)*
 - Clicking a row opens the coin page.
 
 ### 7.2 Coin page
@@ -287,7 +294,8 @@ minute, as above. *(Designer's call, tunable.)*
 - The exact score sub-formulas and thresholds, within §8.
 - Which meme filter rule to apply (for example: exclude a list of majors and
   stablecoins such as SOL, USDC, USDT and JUP, and keep only pools quoted in
-  SOL or USDC).
+  SOL or USDC). The filter must also drop launchpad bonding-curve pools (for
+  example DexScreener pairs whose DEX is pump.fun's bonding curve), per §7.1.
 - Database schema, page layout details and styling. Aim for a clean, dense,
   dark-themed trading-dashboard feel.
 - Fallback order between data sources when one is down.
@@ -300,3 +308,9 @@ minute, as above. *(Designer's call, tunable.)*
 - No AI-written coin summaries in v1.
 - Alerts only while the app is running (no phone or Telegram push in v1).
 - Promoted tokens kept, but labelled and separated.
+
+## 13. Owner decisions
+
+- Personal tool for now; memberships possibly later.
+- Next.js web app (designer's pick, accepted).
+- Coins appear once they graduate from a launchpad, not at launch.
